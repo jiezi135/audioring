@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon mark: the simplified wheel ring and central play key in one flat colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="7"
+        android:pathData="M54 27 A27 27 0 1 1 53.99 27" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54 42 A12 12 0 1 1 53.99 42" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M51 48 L61 54 L51 60 Z" />
+</vector>
