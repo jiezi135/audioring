@@ -2,6 +2,11 @@
 
 **Date:** 2026-10-02 · Scope: client app only (Podium has no backend).
 
+> Snapshot note: sections describing YouTube Music sessions, custom stream sources, the bundled
+> JavaScript solver or in-app update installation record upstream design history. The published
+> 0.3.16 APK ships the local source only, has no in-app update checker, and its manifest permission
+> list is the authoritative source for what permissions it requests.
+
 ## 1. Hard rules
 1. **No secrets in the client or the repo.** Launch sources need none. Signing keys and any future tokens come from environment variables / local files that are gitignored (`.gitignore` covers `*.jks`, `*.keystore`, `keystore.properties`, `.env*`, `local.properties`).
 2. **Stream resolution & DRM boundaries (D-48).** Under D-48, Podium is a sideloaded personal music player. Direct stream resolution (using client-identity rotation, signature/n-parameter deobfuscation, and PoToken generation comparable to BitChord) is permitted and required for YouTube Music streaming. The former "stream-unlock boundary" is revoked. Podium still strictly avoids Widevine DRM cracking, paid subscription cracking, or arbitrary local filesystem overwriting. Unofficial sources are marked with `UNOFFICIAL_API`.

@@ -25,9 +25,9 @@
 
 > 开源发布的安装包仅提供**无内置壁纸**版本；Releases 中的 APK 面向 64 位 Android 设备（`arm64-v8a`，兼容 `x86_64` 模拟器）。源码中保留 `withWallpaper` / `noWallpaper` 两个 flavor，但对外发布资产只使用 `noWallpaper`。
 
-Every music app looks the same. Podium brings back the wheel: one wheel to move, one button to
-choose, and everything about the device yours to change. Your own music comes first, an online
-catalogue is built in, and there are no ads and no analytics.
+Every music app looks the same. AudioRing brings back the wheel: one wheel to move, one button to
+choose, and everything about the device yours to change. Your own music stays on the device, and
+there are no ads and no analytics.
 
 <p align="center"><img src="docs/media/screens.jpg" alt="Podium in Silver, Carbon, Burgundy with stickers, Bone and Glacier blue" width="100%" /></p>
 
@@ -48,7 +48,7 @@ devices (`arm64-v8a`, with `x86_64` emulator support).
 | **Cover Flow** | Your albums in perspective, the centre one facing you, its neighbours standing to either side. |
 | **Lyrics** | Time-synced and revealed word by word, full screen, in the typeface you choose. |
 | **Offline first** | Your own library, sorted by album and artist, with a database that remembers your queue. |
-| **Online built in** | Search and stream a full catalogue with your own account. No ads. |
+| **Local playlists** | Playlists and the saved queue stay on this phone, backed by the local database. |
 | **Background play** | The music keeps going when you leave, with lock-screen and Bluetooth controls. |
 | **A real device** | A boot self-test and startup chord, a power button, battery and disk lights. |
 | **Private** | No analytics, no crash reporters. Stickers are cut out on your phone. |
@@ -83,19 +83,15 @@ variables; see [docs/deployment.md](docs/deployment.md). Architecture, decisions
 - Release assets: <https://github.com/jiezi135/audioring/releases>
 - Main project license: [GNU General Public License v3.0](LICENSE)
 
-AudioRing / Podium remains free software under GPL-3.0. The GPL-3.0 dependency below means the
-project as a whole cannot be re-licensed as MIT or another permissive license while that dependency
-is retained.
+AudioRing / Podium remains free software under GPL-3.0.
 
 | Component | License | Source / notice |
 |---|---|---|
-| NewPipe-derived BotGuard helper and NewPipeExtractor integration | GPL-3.0 | [TeamNewPipe/NewPipe](https://github.com/TeamNewPipe/NewPipe), [TeamNewPipe/NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor); notice: [`third_party/licenses/GPL-3.0-NewPipeExtractor.txt`](third_party/licenses/GPL-3.0-NewPipeExtractor.txt) |
 | Kotlin port of Apple's ALAC decoder | Apache-2.0 | Notice: [`third_party/licenses/Apache-2.0-ALAC.txt`](third_party/licenses/Apache-2.0-ALAC.txt) |
 | LiteRT on-device runtime | Apache-2.0 | Google Maven; summary: [`third_party/MODELS.md`](third_party/MODELS.md) |
 | MediaPipe MagicTouch segmentation model | Apache-2.0 | Bundled model summary: [`third_party/MODELS.md`](third_party/MODELS.md) |
 | Bundled typefaces | SIL Open Font License 1.1; Material Symbols icons are Apache-2.0 | Font summary: [`third_party/FONTS.md`](third_party/FONTS.md); license texts: [`third_party/licenses/`](third_party/licenses/) |
-| yt-dlp-ejs JavaScript challenge solver | Unlicense; bundled `meriyah` ISC and `astring` MIT | Code summary: [`third_party/CODE.md`](third_party/CODE.md); notice: [`third_party/licenses/ISC-MIT-yt-dlp-ejs-bundled.txt`](third_party/licenses/ISC-MIT-yt-dlp-ejs-bundled.txt) |
 | AndroidX, Media3, Backdrop/Shapes and other platform libraries | Apache-2.0 | Project dependency declarations; existing license notices in [`third_party/`](third_party/) |
 
 Podium / AudioRing is an independent project, not affiliated with any music service or hardware
-maker; online services are used under their own terms.
+maker.

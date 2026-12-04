@@ -2,6 +2,8 @@
 
 Read `docs/README.md` first. The docs are the source of truth; update them in the same commit as behaviour changes. Record significant decisions in `docs/decision-log.md` (ADR in `docs/adr/` if major).
 
+Snapshot scope: the published 0.3.16 build includes the local music source only. Earlier rules and docs mentioning YouTube Music, online search/streaming, custom stream sources or an in-app update checker describe upstream history and do not describe this release.
+
 ## Non-negotiables
 - **Offline/local playback is stable.** The existing offline/local music implementation (MediaStore, Room, Media3 `PlaybackService`, `QueueManager`) is stable and must not be rewritten or broken as part of online changes.
 - **YouTube Music is the sole online catalogue provider.** Podium is a sideloaded personal Android music player providing a YouTube Music experience comparable to BitChord: full catalogue, search, albums, artists, playlists, user library, liked music, listening history where supported, user session/auth, in-app playback via Media3, and background playback where technically supported. YouTube Music is also the default stream and the fallback for every online song.

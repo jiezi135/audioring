@@ -64,6 +64,6 @@ To connect it for the first time:
    the repository's **Settings → Pages** menu. Removing the workflow prevents future Pages builds,
    but it does not remove the already-published GitHub Pages site.
 
-The download and source links intentionally stay on GitHub: the Download button uses
-`releases/latest/download/podium.apk` and View on GitHub opens the repository. Publish each signed
-`podium.apk` as a GitHub Release asset.
+The download and source links intentionally stay on GitHub: the Download button links to the
+Releases page, and View on GitHub opens the repository. The published 0.3.16 asset is
+`AudioRing-0.3.16-noWallpaper-64bit-debug.apk`; this snapshot has no in-app update checker.

@@ -40,20 +40,23 @@ No product flavors in v1. (If the user later chooses F-Droid + Play, a `foss`/`p
 SemVer `versionName` (`0.x` until v1.0); `versionCode` = `major*1_000_000 + minor*1_000 + patch` (monotonic), CI-overridable. Changelog per release in `CHANGELOG.md` (Keep a Changelog format).
 
 ## 5. Signing
-- **As implemented (D-69):** a PKCS12 release keystore (RSA 4096, alias `podium`, valid 10,000 days)
-  lives outside the repo, in `%USERPROFILE%\.podium-signing\`, with its passwords in
-  `keystore.properties` (a copy sits in the project root, which git ignores). `app/build.gradle.kts`
-  reads that file, or the `PODIUM_KEYSTORE_FILE`, `PODIUM_KEYSTORE_PASSWORD`, `PODIUM_KEY_ALIAS` and
-  `PODIUM_KEY_PASSWORD` environment variables; without either, the release APK is built unsigned.
-- **Back the keystore up** (password manager plus an offline copy). Every release must be signed with
-  it: an APK signed with a different key can't install over an existing Podium.
-- CI: keystore as base64 secret → decoded at build time; passwords as secrets; never echoed.
-- Play App Signing recommended if Play is chosen (upload key ≠ app signing key).
+- The published `0.3.16` snapshot asset is a Debug APK built without a release keystore; it is
+  unsigned. The `applicationId` and package namespace remain `app.podium` as internal source
+  identifiers, while the public application label and Release asset use AudioRing naming.
+- A future signed release can keep the external-keystore layout described in `app/build.gradle.kts`:
+  `keystore.properties` (never committed), or `PODIUM_KEYSTORE_FILE`, `PODIUM_KEYSTORE_PASSWORD`,
+  `PODIUM_KEY_ALIAS` and `PODIUM_KEY_PASSWORD`. Without those inputs, the release build has no signing
+  configuration.
+- If a signed build is published, back the keystore up in a password manager plus an offline copy.
+  Android rejects installing a differently signed APK over an existing installation.
+- Play App Signing can be considered only if a Play distribution channel is later chosen (upload
+  key ≠ app signing key).
 
-## 6. CI (GitHub Actions, once a remote exists)
-- `pr.yml`: assembleDebug, unit + Robolectric tests, Roborazzi verify, lint, dependency-guard, APK size check.
-- `release.yml` (tag `v*`): assembleRelease + bundleRelease, signing, checksums, GitHub Release with APK + AAB + SHA-256 + changelog excerpt.
-- `benchmark.yml` (manual dispatch): Macrobenchmark on a connected/self-hosted device or Firebase Test Lab (paid → user decision).
+## 6. Release automation status
+- This snapshot was published manually through GitHub Releases. No in-app update checker is included.
+- Local verification currently covers the Debug build, unit-test compilation, source-tree review and
+  published SHA-256 checksums. A future CI workflow could run Debug assembly, unit/Robolectric tests,
+  lint and APK-size checks on pull requests.
 - Caching: Gradle build cache + configuration cache; JDK 21 Temurin.
 
 ## 7. Distribution options (decision for the user)
@@ -63,22 +66,15 @@ SemVer `versionName` (`0.x` until v1.0); `versionCode` = `major*1_000_000 + mino
 | GitHub Releases + Obtainium | ✓ | Simplest; reproducible builds encouraged |
 | F-Droid / IzzyOnDroid | ✓ | Requires FOSS license for Podium and no proprietary deps (already none) |
 
-## 7a. Publishing a release (D-69)
-1. `./gradlew :app:assembleRelease` and check it: `apksigner verify --print-certs` names `CN=Podium`;
-   `aapt dump badging` shows `app.podium` and no `application-debuggable`.
-2. Publish a GitHub Release tagged `v<versionName>` with the APK attached as `podium.apk`, so
-   `releases/latest/download/podium.apk` (the website's and README's download link) always serves
-   the newest one. Its notes are `docs/releases/v<versionName>.md` (committed with the version
-   bump), plus the APK's size and SHA-256. Never commit APKs (`.gitignore`).
-   - **Podium's own update check reads this release (D-99)**, so keep its shape:
-     - the tag `v<versionName>`, and `versionCode` above the last release's;
-     - the asset named `podium.apk`, signed with the release key (Android refuses an update signed
-       otherwise, and so does Podium before handing it over);
-     - notes that open with a one-line summary in bold, `**Podium x.y.z** adds …`, then `###`
-       sections of `- **Headline:** …` bullets.
-
-     The notice shows that summary and the first four headlines, What's new first. Publish as a
-     draft until it's ready: drafts and pre-releases are never offered.
+## 7a. Publishing a release
+1. Build and verify the local Debug Release asset. The current published asset name is
+   `AudioRing-0.3.16-noWallpaper-64bit-debug.apk`; its SHA-256 is published in the Release checksum
+   manifest. Do not run a release-signature certificate check against this unsigned Debug snapshot.
+2. Publish a GitHub Release tagged `v<versionName>`. Release notes should record the APK size,
+   SHA-256 and any source-archive checksum. Never commit APKs or source archives to the Git tree
+   (`.gitignore`).
+3. This snapshot has no in-app update checker. The Release tag and asset are used by the GitHub
+   Releases page only; no app-side download, install prompt or update-notice flow reads the Release.
 3. The website is served by Vercel from `site/`. In Vercel, import
    `jiezi135/audioring`, leave the Root Directory at the repository root, and deploy
    `main`. The repository's `vercel.json` selects the no-build **Other** framework and sets

@@ -1,5 +1,9 @@
 # Podium documentation
 
+The 0.3.16 published snapshot ships the local music source only. Architecture and research entries
+about YouTube Music, custom stream sources or in-app updates below describe upstream design history;
+the authoritative current scope is the root README, CHANGELOG and `docs/deployment.md`.
+
 Foundation written 2026-10-02 (Phases 0–2 and source research S0). Read in this order:
 
 1. [repository-audit.md](repository-audit.md) — starting point and environment
