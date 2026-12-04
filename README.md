@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/media/banner.jpg" alt="Podium: the wordmark above a Podium playing Cover Flow, album covers flowing through it" width="100%" />
+  <img src="docs/media/banner.jpg" alt="AudioRing: the wordmark above the player showing Cover Flow, album covers flowing through it" width="100%" />
 </p>
 
 <h1 align="center">音环 AudioRing · Podium</h1>
