@@ -79,6 +79,7 @@ variables; see [docs/deployment.md](docs/deployment.md). Architecture, decisions
 ## License and third-party notices
 
 - Source repository: <https://github.com/jiezi135/audioring>
+- Upstream original project: <https://github.com/GHOSTxASR/podium-music-player>; original author: AshmitRoy (GHOSTxASR)
 - Release assets: <https://github.com/jiezi135/audioring/releases>
 - Main project license: [GNU General Public License v3.0](LICENSE)
 
